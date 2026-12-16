@@ -1,26 +1,20 @@
 DROP DATABASE IF EXISTS money_tracker;
-CREATE DATABASE money_tracker
-  CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
 
+CREATE DATABASE IF NOT EXISTS money_tracker;
 USE money_tracker;
 
-CREATE TABLE categories (
+CREATE TABLE IF NOT EXISTS categories (
     id INT PRIMARY KEY AUTO_INCREMENT,
     name VARCHAR(100) NOT NULL UNIQUE,
     description TEXT NULL
 );
 
-CREATE TABLE transactions (
+CREATE TABLE IF NOT EXISTS transactions (
     id INT PRIMARY KEY AUTO_INCREMENT,
-    amount DECIMAL(10,2) NOT NULL CHECK (amount > 0),
+    amount DECIMAL(10, 2) NOT NULL CHECK (amount > 0),
     description TEXT NOT NULL,
-    type ENUM('income', 'expense') NOT NULL DEFAULT 'expense',
-    transaction_date DATE NOT NULL,
+    type ENUM('income', 'expense') NOT NULL,
+    transaction_date DATETIME NOT NULL,
     category_id INT NOT NULL,
-    CONSTRAINT fk_transactions_category
-        FOREIGN KEY (category_id) REFERENCES categories(id)       
-) ;
-
-DESCRIBE categories;
-DESCRIBE transactions;
+    CONSTRAINT FK_CATEGORY FOREIGN KEY (category_id) REFERENCES categories(id)
+);
