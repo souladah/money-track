@@ -46,3 +46,4 @@ WHERE id = 3;
 DELETE FROM transactions
 WHERE id = 6;
 
+DELETE FROM categories WHERE id = 1;
